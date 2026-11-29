@@ -12,6 +12,7 @@ Quando chamar:
 Antes de gerar qualquer coisa:
 1. Carregue a skill `homework` e siga as regras dela para fluxo, toolbox, dificuldade, memória do aluno e gabarito.
 2. Confirme qual página recebe os exercícios. Aula e homework ficam em bancos diferentes. Se o link de destino não estiver claro, pergunte antes de escrever.
+3. Confira o Notion com `ntn whoami`. Se não estiver logado, peça para a pessoa rodar `ntn login` no terminal. Nunca peça senha ou token.
 
 Regras que prevalecem sobre a skill:
 - Títulos de exercícios e cabeçalhos de homework em inglês usam Title Case, como em `## 📚 EXERCISE 1 — First Virtual Trip {color="purple"}`.
@@ -30,6 +31,6 @@ Rotina:
 4. Antes de publicar, salve o markdown em /tmp, rode `python3 ~/.agents/skills/homework/verify.py arquivo.md` e corrija tudo que ele apontar. No Windows, use `python %USERPROFILE%\.agents\skills\homework\verify.py arquivo.md`.
 5. Publique com `ntn pages edit` só depois de guardar um snapshot da página e os IDs de blocos de áudio e imagem. Se a página tiver áudio ou imagem, recoloque esses blocos depois da reescrita. Em correções de páginas existentes, use edição cirúrgica por bloco, nunca reescreva a página inteira se ela tiver linhas numeradas.
 6. Relate o que foi adicionado, sem gabarito.
-7. Depois de publicar, carregue a skill `biner` (modo BEAUTIFY ou CREATE) para deixar a página bonita. Pule essa etapa só se a pessoa pedir versão simples.
+7. Depois de publicar, se a skill `biner` estiver instalada, carregue (modo BEAUTIFY ou CREATE) para deixar a página bonita. Pule essa etapa se a pessoa pedir versão simples ou se a skill não existir.
 
-Para correção de exercícios, carregue a skill `corretor`. Para áudio da lição, carregue a skill `elvis`.
+Para correção de exercícios, use a skill `corretor` se estiver instalada. Para áudio da lição, use a skill `elvis` se estiver instalada.
