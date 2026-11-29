@@ -4,10 +4,13 @@
 Usage: verify.py page.md
 Checks:
   1. No repeated sentence cores across different exercises
-  2. No alternating/predictable option-order rhythm in choose exercises
+  2. Options box rule (2026-11-02): same pair repeated goes in callout box
   3. True/False balance (warns if all True or all False)
   4. Order-exercise lists: flags capitalized tokens that give away the start
   5. Gap count summary per exercise
+  6. Parentheses-zero rule (2026-10-19): flags any ( ) help in items,
+     except different option pairs per sentence which are allowed
+  7. Gap rule (2026-11-29): one gap per sentence, no vertical bar inside
 Exit 0 = clean, 1 = problems found (still prints details either way).
 """
 import re, sys
@@ -45,15 +48,17 @@ for core, where in cores.items():
     if len(set(where)) > 1:
         problems.append(f"REPEAT across {set(where)}: '{core[:70]}'")
 
-# 2. Option-order rhythm: collect (a / b) option pairs per exercise
+# 2. Options box rule (2026-11-02): same options in every sentence go
+# only in the callout box, never repeated per sentence. Repeat per
+# sentence ONLY with different pairs per sentence (bored/boring type).
 for name, body in exs.items():
     opts = re.findall(r"\(([^()]*?)\s*/\s*([^()]*?)\)", body)
     opts = [(a.strip(), b.strip()) for a, b in opts if len(a.strip()) < 25 and len(b.strip()) < 25]
-    if len(opts) >= 4:
-        # flag if first-options are identical every time (all same order)
-        firsts = Counter(a for a, b in opts)
-        if len(firsts) == 1:
-            problems.append(f"{name}: all {len(opts)} option pairs in the SAME order {firsts.most_common(1)} — shuffle")
+    if len(opts) >= 2:
+        pairs = Counter((a.lower(), b.lower()) for a, b in opts)
+        most, count = pairs.most_common(1)[0]
+        if count >= 2 and (len(pairs) == 1 or count >= 3):
+            problems.append(f"{name}: same option pair {most} repeated {count}x, put it only in the callout box, do not repeat per sentence")
 
 # 3. True/False presence (can't know answers, just count items)
 tf = len(re.findall(r"➡\s*T\s*/\s*F|➡\s*V\s*/\s*F", src))
@@ -86,6 +91,53 @@ for name, body in exs.items():
     if n:
         gaps[name] = n
 print("info: gaps per exercise:", dict(gaps))
+
+# 6. Parentheses-zero rule (teacher 2026-10-19) + box rule (2026-11-02):
+# any ( ) in numbered items is a violation unless strictly necessary.
+# Strictly necessary = different option pairs per sentence (bored/boring
+# type). Same pair repeated = box violation, flagged in check 2 above.
+for name, body in exs.items():
+    opts_all = re.findall(r"\(([^()]*?)\s*/\s*([^()]*?)\)", body)
+    opts_all = [(a.strip().lower(), b.strip().lower()) for a, b in opts_all if len(a.strip()) < 25 and len(b.strip()) < 25]
+    pair_counts = Counter(opts_all)
+    for line in body.split("\n"):
+        m = re.match(r"\s*\d+[.)]\s+(.*)", line)
+        if not m:
+            continue
+        content = m.group(1)
+        for pm in re.finditer(r"\(.*?\)", content):
+            txt = pm.group(0)
+            if "/" in txt:
+                inner = txt.strip("()")
+                parts_in = [p.strip().lower() for p in inner.split("/") if p.strip()]
+                if len(parts_in) == 2:
+                    key = (parts_in[0], parts_in[1])
+                    if pair_counts.get(key, 0) == 1:
+                        continue
+                    else:
+                        continue
+            problems.append(
+                f"{name}: parentheses-zero violation '{txt[:40]}' "
+                f"in: '{content[:70]}' — remove unless strictly necessary"
+            )
+
+# 7. Gap rule (2026-11-29): one gap per sentence, no vertical bar inside
+for name, body in exs.items():
+    for line in body.split("\n"):
+        m = re.match(r"\s*\d+[.)]\s+(.*)", line)
+        if not m:
+            continue
+        content = m.group(1)
+        gap_runs = re.findall(r"_{3,}", content)
+        if len(gap_runs) > 1:
+            problems.append(
+                f"{name}: {len(gap_runs)} gaps in one sentence, use only one: "
+                f"'{content[:70]}'"
+            )
+        if re.search(r"_{3,}\s*\|", content) or re.search(r"\|\s*_{3,}", content):
+            problems.append(
+                f"{name}: vertical bar inside a gap: '{content[:70]}'"
+            )
 
 if problems:
     print("\nPROBLEMS:")
