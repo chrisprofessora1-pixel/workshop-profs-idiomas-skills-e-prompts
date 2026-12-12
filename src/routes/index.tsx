@@ -306,17 +306,9 @@ const teacherSkills: SkillCard[] = [
     id: "t-elvis",
     category: "Para professores",
     title: "Elvis",
-    description: "Gera o áudio da lição e anexa na página Notion.",
+    description: "Gera o áudio da lição com ElevenLabs ou Kokoro e anexa na página Notion.",
     tag: "áudio",
     githubUrl: "https://github.com/chrisprofessora1-pixel/workshop-profs-idiomas-skills-e-prompts/tree/main/skills/elvis",
-  },
-  {
-    id: "t-imager",
-    category: "Para professores",
-    title: "Imager",
-    description: "Ilustra a lição com fotos gratuitas, uma por cena.",
-    tag: "imagens",
-    githubUrl: "https://github.com/chrisprofessora1-pixel/workshop-profs-idiomas-skills-e-prompts/tree/main/skills/imager",
   },
   {
     id: "t-notion",
@@ -331,6 +323,38 @@ const teacherSkills: SkillCard[] = [
 const PROMPT_GROUP_ORDER = ["Workshop", "Para professores", "Criar e modificar"];
 
 const agentSkills: SkillCard[] = [
+  {
+    id: "a-elvis",
+    category: "Agentes",
+    title: "Elvis",
+    description: "Áudio da lição com ElevenLabs ou Kokoro, anexado na página Notion ao lado do texto.",
+    tag: "agente",
+    githubUrl: "https://github.com/chrisprofessora1-pixel/workshop-profs-idiomas-skills-e-prompts/blob/main/agents/elvis.md",
+  },
+  {
+    id: "a-homework",
+    category: "Agentes",
+    title: "Homework",
+    description: "Transforma a página de aula do Notion em homework, com gap fill, match, true ou false e Talk About You.",
+    tag: "agente",
+    githubUrl: "https://github.com/chrisprofessora1-pixel/workshop-profs-idiomas-skills-e-prompts/blob/main/agents/homework.md",
+  },
+  {
+    id: "a-gflow",
+    category: "Agentes",
+    title: "Gflow",
+    description: "Gera imagem e vídeo no Google Flow: Nano Banana, Veo, upscale, narração e legenda.",
+    tag: "agente",
+    githubUrl: "https://github.com/chrisprofessora1-pixel/workshop-profs-idiomas-skills-e-prompts/blob/main/agents/gflow.md",
+  },
+  {
+    id: "a-corretor",
+    category: "Agentes",
+    title: "Corretor",
+    description: "Corrige o homework do aluno na própria página do Notion, com marcação e nota por exercício.",
+    tag: "agente",
+    githubUrl: "https://github.com/chrisprofessora1-pixel/workshop-profs-idiomas-skills-e-prompts/blob/main/agents/corretor.md",
+  },
   {
     id: "a-dicien",
     category: "Agentes",

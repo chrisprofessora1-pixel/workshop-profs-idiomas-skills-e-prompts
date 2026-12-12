@@ -10,7 +10,8 @@ Checks:
   5. Gap count summary per exercise
   6. Parentheses-zero rule (2026-10-19): flags any ( ) help in items,
      except different option pairs per sentence which are allowed
-  7. Gap rule (2026-11-29): one gap per sentence, no vertical bar inside
+  7. Gap rule (2026-12-01): blue bold underline writing line, one per
+     sentence, six spaces, no underscores, no vertical bar inside
 Exit 0 = clean, 1 = problems found (still prints details either way).
 """
 import re, sys
@@ -19,8 +20,8 @@ from collections import Counter
 src = open(sys.argv[1], encoding="utf-8").read()
 problems = []
 
-# Split into exercises by EXERCISE/EXERCICE headers (EN + FR)
-parts = re.split(r"(EXERCI[SC]ES?\s+\d+)", src)
+# Split into exercises by EXERCISE/EXERCICE/ESERCIZIO headers (EN + FR + IT)
+parts = re.split(r"((?:EXERCI[SC]ES?|ESERCIZI[O]?)\s+\d+)", src)
 exs = {}
 for i in range(1, len(parts) - 1, 2):
     exs[parts[i].strip()] = parts[i + 1]
@@ -84,10 +85,25 @@ for name, body in exs.items():
         if len(caps) == 1 and caps[0] not in STARTERS:
             problems.append(f"{name}: capitalized giveaway '{caps[0]}' in: '{m.group(1)[:60]}'")
 
-# 5. Gap summary
+# 5. Gap summary (2026-12-01: blue bold underline span with spaces)
+GAP_SPAN = re.compile(
+    r'<span(?P<attrs>[^>]*)>\s*\*\*(?P<text>\s*)\*\*\s*</span>',
+    re.IGNORECASE,
+)
+OLD_GAP = re.compile(r"_{3,}")
+
+
+def gaps_in(text):
+    return [
+        m for m in GAP_SPAN.finditer(text)
+        if not m.group("text").strip()
+        and 'underline="true"' in m.group("attrs").lower().replace(" ", "")
+    ]
+
+
 gaps = Counter()
 for name, body in exs.items():
-    n = body.count("________")
+    n = len(gaps_in(body))
     if n:
         gaps[name] = n
 print("info: gaps per exercise:", dict(gaps))
@@ -121,18 +137,38 @@ for name, body in exs.items():
                 f"in: '{content[:70]}' — remove unless strictly necessary"
             )
 
-# 7. Gap rule (2026-11-29): one gap per sentence, no vertical bar inside
+# 7. Gap rule (2026-12-01): blue bold underline writing line, one per sentence
 for name, body in exs.items():
     for line in body.split("\n"):
         m = re.match(r"\s*\d+[.)]\s+(.*)", line)
         if not m:
             continue
         content = m.group(1)
-        gap_runs = re.findall(r"_{3,}", content)
-        if len(gap_runs) > 1:
+        found = gaps_in(content)
+        if len(found) > 1:
             problems.append(
-                f"{name}: {len(gap_runs)} gaps in one sentence, use only one: "
+                f"{name}: {len(found)} gaps in one sentence, use only one: "
                 f"'{content[:70]}'"
+            )
+        for g in found:
+            attrs = g.group("attrs").lower().replace(" ", "")
+            if 'color="blue"' not in attrs:
+                problems.append(
+                    f"{name}: gap without blue color: '{content[:70]}'"
+                )
+            if len(g.group("text")) < 4:
+                problems.append(
+                    f"{name}: gap line too short, use six spaces: "
+                    f"'{content[:70]}'"
+                )
+        if OLD_GAP.search(content):
+            problems.append(
+                f"{name}: old gap style with underscores, use the blue "
+                f"writing line: '{content[:70]}'"
+            )
+        if re.search(r"`[^`]*underline", content, re.IGNORECASE):
+            problems.append(
+                f"{name}: gap inside a code pill: '{content[:70]}'"
             )
         if re.search(r"_{3,}\s*\|", content) or re.search(r"\|\s*_{3,}", content):
             problems.append(

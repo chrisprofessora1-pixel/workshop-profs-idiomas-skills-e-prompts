@@ -30,6 +30,9 @@ if not obvious from the page).
 - Wrong: `<span color="red">~~wrong~~</span>` + ` <span color="green">**right**</span>`
 - Rule note: ` <span color="gray">*❌ one-line rule*</span>`
 - Blank in an attempted exercise: `✏️ → <span color="green">**answer**</span>`
+- Blank on a blue writing line: fill the line itself with the answer in
+  blue bold underline, e.g. `<span color="blue" underline="true">**Le invito**</span>`.
+  Never use ✏️ or an arrow there, never turn the line into underscores.
 - Keep correction spans OUTSIDE backticks — Notion renders tags raw
   inside code spans.
 - Never break a numbered list with a score line in the middle (Notion

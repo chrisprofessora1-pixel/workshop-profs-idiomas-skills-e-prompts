@@ -21,8 +21,11 @@ and with `biner` (notion-beautifier) to give the final page the polished
    and wait for approval before generating (unless told to go ahead).
 2. **Check the target page**: `ntn pages get <id>`.
    - Empty → build the full set.
-   - Has content → keep everything, prepend or append only. Never rewrite
-     existing blocks unless asked. If the user is editing, stop and wait.
+   - Has content → keep everything, append only. NEVER rewrite, replace or
+     delete existing blocks unless the teacher explicitly asks. Count the
+     existing exercises and renumber the new set to continue the sequence
+     (7 existing + 9 new = exercises 8 to 16). Talk About You stays last.
+     Save a snapshot of the page before touching it.
    - Lesson pages and Homework pages live in DIFFERENT databases. The user
      often says "here" meaning the lesson as SOURCE while the TARGET is a
      separate "X - Homework" page. Always confirm which page receives the
@@ -37,8 +40,11 @@ and with `biner` (notion-beautifier) to give the final page the polished
    (`/tmp` on macOS/Linux, `%TEMP%` on Windows), then from this skill's folder
    (where `verify.py` lives) run `python3 verify.py file.md` (`python verify.py
    file.md` on Windows). Fix everything it reports (repeats, option rhythm,
-   caps giveaways, parentheses-zero, gaps). Then push with `ntn pages edit`
-   (replaces content — re-attach audio blocks afterwards if the page had any).
+   caps giveaways, parentheses-zero, gaps). Then push ADDITIVELY: append the
+   new blocks with `ntn api /v1/blocks/<page>/children -X PATCH`. Use
+   `ntn pages edit` only when the page is empty, because it replaces the whole
+   content. If the page already has exercises, never use `pages edit`; append
+   block by block and re-attach any audio/image blocks the new set needs.
 5. **Report**: what was added. NEVER include answers/gabarito automatically.
    Gabarito ONLY when the teacher explicitly asks (“me dá o gabarito”).
    When asked, keep it ordered per exercise, in chat (never on the student page
@@ -78,14 +84,20 @@ and with `biner` (notion-beautifier) to give the final page the polished
 - Word banks list each word ONCE, always unique (`get · have · take`,
   never `get · get · get · have · have · take`) — repeats give away answer
   counts.
-- Gap rule (2026-11-29, never break): ONE gap per sentence, in the middle
-  of the sentence. The gap is blue, bold and smooth, exactly eight
-  underscores, with no code pill and no vertical bar inside:
-  `<span color="blue">**________**</span>`. Never write
-  `________|________`, never two gaps in the same sentence. Via the API, use
-  one rich_text segment with `annotations: {"bold": true, "color": "blue"}`
-  and text `________`. On an existing page, switch to this format only when
-  you are already editing that sentence. Use ➡ (U+27A1), never →.
+- Gap rule (2026-12-01, never break): ONE gap per sentence, in the middle
+  of the sentence. The gap is a smooth blue writing line, bold, with no
+  code pill and no vertical bar inside:
+  `<span color="blue" underline="true">**      **</span>` (six spaces
+  inside the bold mark). It must look like a line the student writes on
+  top of. Never use underscores, never write `________`, never
+  `________|________`, never two gaps in the same sentence. Via the API,
+  use one rich_text segment with `annotations: {"bold": true,
+  "color": "blue", "underline": true}` and text of six spaces. When the
+  answer is filled in (gabarito or correction), replace the six spaces
+  with the answer inside the same span, e.g.
+  `<span color="blue" underline="true">**Le invito**</span>`. On an
+  existing page, switch to this format only when you are already editing
+  that sentence. Use ➡ (U+27A1), never →.
 - Long text in two columns (2026-11-29, never break): when an exercise has
   a long text, reading, cloze or passage, put the text on the left and the
   answers or options in the column on the right, side by side. Never stack
@@ -140,7 +152,9 @@ blocks — re-append them if a rewrite happens (see Editing safety).
 ## Exercise toolbox (pick what fits the lesson)
 
 - Match word → meaning (model default: two `<columns>`, A numbered + letters
-  / B lettered meanings, meanings fully shuffled; table variant also allowed)
+  / B lettered meanings; table variant also allowed). Letters always run in
+  alphabetical order a, b, c… down the column; only the meaning sentences are
+  shuffled, never the letters (teacher rule 2026-12-09).
 - Gap fill from a word box (box order never equals answer order; 1–2 extras)
 - Complete with a cue, NO multiple-choice parentheses by default (teacher
   preference 2026-10-19): frase limpa sem `( )`. Parêntese com verbo
