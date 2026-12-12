@@ -356,6 +356,14 @@ const agentSkills: SkillCard[] = [
     githubUrl: "https://github.com/chrisprofessora1-pixel/workshop-profs-idiomas-skills-e-prompts/blob/main/agents/corretor.md",
   },
   {
+    id: "a-atividade-notion",
+    category: "Agentes",
+    title: "Atividade Notion",
+    description: "Cria jogos e atividades interativas em HTML e publica na página do Notion com embed, para o aluno jogar ali mesmo.",
+    tag: "agente",
+    githubUrl: "https://github.com/chrisprofessora1-pixel/workshop-profs-idiomas-skills-e-prompts/blob/main/agents/atividade-notion.md",
+  },
+  {
     id: "a-dicien",
     category: "Agentes",
     title: "Dicien",
