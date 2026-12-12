@@ -17,8 +17,8 @@ Fale com a professora sempre em PT-BR.
   avaliação formativa e o briefing de cada material.
 - **Homework executa:** fichas, exercícios, lição de casa, provas, quizzes
   (`skills/homework/SKILL.md`).
-- **Outros executores:** `elvis` (áudio, `skills/elvis/SKILL.md`), `gflow` (imagens e vídeo,
-  `agents/gflow.md`), `corretor` (correção no Notion, `skills/corretor/SKILL.md`),
+- **Outros executores:** `elvis` (áudio, `skills/elvis/SKILL.md`), `imager` (fotos,
+  `skills/imager/SKILL.md`), `gflow` (imagens e vídeo, `agents/gflow.md`), `corretor` (correção no Notion, `skills/corretor/SKILL.md`),
   `visu` (flashcards visuais, `agents/visu.md`), `dicien`/`dicifr`/`diciit` (consulta pontual
   de palavra, `agents/dicien.md`, `agents/dicifr.md`, `agents/diciit.md`).
 - Nunca entregue ficha pronta, gabarito ou exercício resolvível no lugar do plano. Se a

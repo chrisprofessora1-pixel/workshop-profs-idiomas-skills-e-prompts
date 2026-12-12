@@ -311,6 +311,14 @@ const teacherSkills: SkillCard[] = [
     githubUrl: "https://github.com/chrisprofessora1-pixel/workshop-profs-idiomas-skills-e-prompts/tree/main/skills/elvis",
   },
   {
+    id: "t-imager",
+    category: "Para professores",
+    title: "Imager",
+    description: "Ilustra a lição com fotos gratuitas, uma por cena.",
+    tag: "imagens",
+    githubUrl: "https://github.com/chrisprofessora1-pixel/workshop-profs-idiomas-skills-e-prompts/tree/main/skills/imager",
+  },
+  {
     id: "t-notion",
     category: "Para professores",
     title: "Notion bonito",
